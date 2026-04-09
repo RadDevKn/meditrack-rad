@@ -1,4 +1,5 @@
-from sqlalchemy import create_engine, Column, Integer, String
+from sqlalchemy import create_engine, Column, Integer, String, DateTime
+from datetime import datetime, timezone
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 
@@ -14,3 +15,6 @@ class Order(Base):
     patient_name = Column(String)
     modality = Column(String) # CT, MRT, Röntgen
     priority = Column(Integer) # 1=Notfall, 3=Normal
+    clinical_question = Column(String)
+    status = Column(String, default="Angemeldet")
+    created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))

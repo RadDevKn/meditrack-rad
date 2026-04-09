@@ -13,6 +13,7 @@ class OrderCreate(BaseModel):
     patient_name: str
     modality: str
     priority: int
+    clinical_question: str
 
 # Datenbankverbindung
 def get_db():
